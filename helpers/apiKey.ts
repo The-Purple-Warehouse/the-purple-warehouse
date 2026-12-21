@@ -14,7 +14,7 @@ function ensureType(data: any): any {
         !Array.isArray(data.scopes) ||
         typeof data.expiration !== "number" ||
         typeof data.source !== "string" ||
-        typeof data.limit !== "number"
+        (data.limit != null && typeof data.limit !== "number")
     ) {
         return {};
     }
